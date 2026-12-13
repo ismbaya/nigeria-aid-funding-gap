@@ -26,7 +26,7 @@ Plan % Funded =
 
 Top Donor Share =
     VAR total = SUM ( fact_flows_2026[amount_usd] )
-    VAR top =
+    VAR topDonor =
         MAXX ( VALUES ( fact_flows_2026[donor] ),
                CALCULATE ( SUM ( fact_flows_2026[amount_usd] ) ) )
-    RETURN DIVIDE ( top, total )
+    RETURN DIVIDE ( topDonor, total )
