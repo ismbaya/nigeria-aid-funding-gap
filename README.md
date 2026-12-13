@@ -34,5 +34,12 @@ python export_powerbi.py
 
 Outputs (tables and charts) are written to `outputs/`.
 
+## Data sources and licence
+
+- OCHA Financial Tracking Service (FTS): requirements, funding and funding flows for Nigeria. Via [HDX](https://data.humdata.org/dataset/nga-requirements-and-funding-data). Licence: CC BY-IGO 3.0.
+- OCHA Humanitarian Needs Overview, Nigeria 2024 and 2025 (people in need by LGA and sector). Via [HDX](https://data.humdata.org/dataset/nigeria-humanitarian-needs). Licence as stated on HDX.
+
+Code is released under the [MIT licence](LICENSE). Data stays under its source's terms; raw files are downloaded by the scripts, not stored in this repo.
+
 ---
 Part of [Simon Mbaya James's data portfolio](https://github.com/ismbaya/nigeria-open-data-projects) · [simonmbaya.com](https://simonmbaya.com)
