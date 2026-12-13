@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "where-the-aid-goes"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e9c2e48b-fbaf-4b1f-983d-9ef625d1a28e"
+  }
+}

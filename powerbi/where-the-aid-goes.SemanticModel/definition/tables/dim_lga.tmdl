@@ -1,0 +1,31 @@
+table dim_lga
+	lineageTag: a8a60ab2-74a9-45f4-84f5-eed097380bd2
+
+	column lga_pcode
+		dataType: string
+		lineageTag: ecb22fb0-a6a7-4109-be94-08555069a8e3
+		summarizeBy: none
+		sourceColumn: lga_pcode
+
+	column lga
+		dataType: string
+		lineageTag: f4276121-60b6-4484-88a3-761ba6a2d602
+		summarizeBy: none
+		sourceColumn: lga
+
+	column state
+		dataType: string
+		lineageTag: 05cca41d-a0cd-4c21-913a-8aea26f45a05
+		summarizeBy: none
+		sourceColumn: state
+
+	partition dim_lga = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\PortfolioData\Documents\Data Analyst\Portfolio Projects\nigeria-aid-funding-gap\powerbi\dim_lga.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"lga_pcode", type text}, {"lga", type text}, {"state", type text}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,138 @@
+{
+  "name": "tblFunding",
+  "position": {
+    "x": 640,
+    "y": 96,
+    "width": 616,
+    "height": 578,
+    "z": 5000,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_cluster_funding"
+                    }
+                  },
+                  "Property": "cluster"
+                }
+              },
+              "queryRef": "fact_cluster_funding.cluster",
+              "nativeQueryRef": "cluster"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_cluster_funding"
+                    }
+                  },
+                  "Property": "Required (US$)"
+                }
+              },
+              "queryRef": "fact_cluster_funding.Required (US$)",
+              "nativeQueryRef": "Required (US$)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_cluster_funding"
+                    }
+                  },
+                  "Property": "Funded (US$)"
+                }
+              },
+              "queryRef": "fact_cluster_funding.Funded (US$)",
+              "nativeQueryRef": "Funded (US$)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_cluster_funding"
+                    }
+                  },
+                  "Property": "% Funded"
+                }
+              },
+              "queryRef": "fact_cluster_funding.% Funded",
+              "nativeQueryRef": "% Funded"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_cluster_funding"
+                  }
+                },
+                "Property": "Required (US$)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Requirements and funding by FTS cluster'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163247'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json"
+}

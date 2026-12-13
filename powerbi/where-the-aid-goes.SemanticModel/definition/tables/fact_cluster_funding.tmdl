@@ -1,0 +1,66 @@
+table fact_cluster_funding
+	lineageTag: d9e558f7-63c9-4ce4-8a0e-76fbdeeab595
+
+	measure 'Required (US$)' = SUM ( fact_cluster_funding[requirements] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: e5dfa11a-07c7-4912-8e97-c6c834566ad3
+
+	measure 'Funded (US$)' = SUM ( fact_cluster_funding[funding] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 062b5cb5-7a18-4630-a01d-ec7e3f85d3a8
+
+	measure 'Funding Gap (US$)' = [Required (US$)] - [Funded (US$)]
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: fed685b0-194e-48bb-bba6-5c44896d4aed
+
+	measure '% Funded' = DIVIDE ( [Funded (US$)], [Required (US$)] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: ccb5ba77-913e-49c2-8bbc-c3780bd40f29
+
+	measure 'US$ per Person in Need' = DIVIDE ( [Funded (US$)], [Sector People in Need] )
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 41f37266-fa94-47f4-bdb0-093df5f88cfc
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: c02210ca-c266-4b16-94d5-4927afbbc873
+		summarizeBy: none
+		sourceColumn: year
+
+	column cluster_code
+		dataType: string
+		lineageTag: 9bdf5f22-fe30-47ea-a716-0e594a7719f4
+		summarizeBy: none
+		sourceColumn: cluster_code
+
+	column cluster
+		dataType: string
+		lineageTag: d0cbb1df-9e49-47d3-9a03-da73cee1ec03
+		summarizeBy: none
+		sourceColumn: cluster
+
+	column requirements
+		dataType: double
+		formatString: #,0
+		lineageTag: 367da9d5-865f-49d9-81b9-55f9896233b7
+		summarizeBy: sum
+		sourceColumn: requirements
+
+	column funding
+		dataType: double
+		formatString: #,0
+		lineageTag: f704a51b-baf1-4420-8fdb-ea0834f8a3d7
+		summarizeBy: sum
+		sourceColumn: funding
+
+	partition fact_cluster_funding = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\PortfolioData\Documents\Data Analyst\Portfolio Projects\nigeria-aid-funding-gap\powerbi\fact_cluster_funding.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"year", Int64.Type}, {"cluster_code", type text}, {"cluster", type text}, {"requirements", type number}, {"funding", type number}}, "en-US")
+				in
+				    Typed
+

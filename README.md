@@ -22,6 +22,28 @@
 ![US$ per person in need](outputs/chart2_usd_per_person.png)
 ![LGA hotspots](outputs/chart3_lga_hotspots.png)
 
+## Power BI dashboard
+
+The report is in [`powerbi/where-the-aid-goes.pbix`](powerbi/where-the-aid-goes.pbix) (also saved as a Power BI project, `.pbip`, in the same folder).
+
+**Overview**
+
+![Overview](powerbi/screens/page1-overview.png)
+
+**Sectors**
+
+![Sectors](powerbi/screens/page2-sectors.png)
+
+**Where the need is**
+
+![Where the need is](powerbi/screens/page3-where-the-need-is.png)
+
+**Donors 2026**
+
+![Donors 2026](powerbi/screens/page4-donors-2026.png)
+
+To refresh, open the .pbix, go to Transform data > Data source settings, and point each CSV source at this repo's powerbi folder.
+
 ## Run it
 
 ```bash

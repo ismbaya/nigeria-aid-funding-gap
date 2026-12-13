@@ -1,0 +1,62 @@
+table fact_plan
+	lineageTag: 14e0c762-2df8-4eca-8d9c-0d203e3916bf
+
+	measure 'Plan % Funded' = DIVIDE ( SUM ( fact_plan[funding] ), SUM ( fact_plan[requirements] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b035d910-169a-449e-b7c7-c47459fce55d
+
+	measure 'Plan Required (US$)' = SUM ( fact_plan[requirements] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 694d547b-a14d-4c35-8614-2f2d47d6e309
+
+	measure 'Plan Funded (US$)' = SUM ( fact_plan[funding] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: c8e66158-2c6f-4a78-ab1f-9c701072af82
+
+	measure 'Plan Funding Gap (US$)' = SUM ( fact_plan[requirements] ) - SUM ( fact_plan[funding] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 09894faa-74c9-46ac-9d3e-eebfb6f03af1
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 12111781-00e7-41df-aece-f53578a4a1d5
+		summarizeBy: none
+		sourceColumn: year
+
+	column code
+		dataType: string
+		lineageTag: 6fa8137d-a932-4892-a987-8fa9d3af8a93
+		summarizeBy: none
+		sourceColumn: code
+
+	column name
+		dataType: string
+		lineageTag: a5cc9eed-9bb8-41ff-85df-28ab2c4ae5b5
+		summarizeBy: none
+		sourceColumn: name
+
+	column requirements
+		dataType: double
+		formatString: #,0
+		lineageTag: 3abdc4f7-ec54-447e-93bb-30f37158404b
+		summarizeBy: sum
+		sourceColumn: requirements
+
+	column funding
+		dataType: double
+		formatString: #,0
+		lineageTag: 9790449b-252c-4380-b6bb-3179fb88e9ec
+		summarizeBy: sum
+		sourceColumn: funding
+
+	partition fact_plan = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\PortfolioData\Documents\Data Analyst\Portfolio Projects\nigeria-aid-funding-gap\powerbi\fact_plan.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"year", Int64.Type}, {"code", type text}, {"name", type text}, {"requirements", type number}, {"funding", type number}}, "en-US")
+				in
+				    Typed
+

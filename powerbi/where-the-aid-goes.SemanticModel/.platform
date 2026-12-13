@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "where-the-aid-goes"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ec4d1697-5176-407f-9c80-d2c7a6c78d38"
+  }
+}

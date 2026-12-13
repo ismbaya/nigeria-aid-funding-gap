@@ -1,0 +1,62 @@
+table fact_flows_2026
+	lineageTag: c78ae684-1cb7-442e-a7ce-2e4cbc0036b2
+
+	measure 'Amount (US$)' = SUM ( fact_flows_2026[amount_usd] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 8011ffeb-d1a7-499c-9b76-c6b183f60890
+
+	measure 'Top Donor Share' =
+			VAR total = SUM ( fact_flows_2026[amount_usd] )
+			VAR topAmount = MAXX ( VALUES ( fact_flows_2026[donor] ), CALCULATE ( SUM ( fact_flows_2026[amount_usd] ) ) )
+			RETURN DIVIDE ( topAmount, total )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 7cae4c14-d9c9-4e6d-a500-2067d445b6ce
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: edacd096-b916-4af8-b1c3-3e4a13f6e30e
+		summarizeBy: none
+		sourceColumn: date
+
+	column donor
+		dataType: string
+		lineageTag: 33cfe643-6e0f-4634-8f6d-af346dfd74a9
+		summarizeBy: none
+		sourceColumn: donor
+
+	column recipient
+		dataType: string
+		lineageTag: d75249f9-7d55-4d2c-985a-b12c18f22e34
+		summarizeBy: none
+		sourceColumn: recipient
+
+	column cluster
+		dataType: string
+		lineageTag: 7afc72fe-71b2-4628-b3f6-73f4e0c93cb6
+		summarizeBy: none
+		sourceColumn: cluster
+
+	column amount_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: 646916bd-64f5-47d2-885a-2452dc4b5e58
+		summarizeBy: sum
+		sourceColumn: amount_usd
+
+	column status
+		dataType: string
+		lineageTag: 38cddff4-dade-49a3-abec-b8f51445733c
+		summarizeBy: none
+		sourceColumn: status
+
+	partition fact_flows_2026 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\PortfolioData\Documents\Data Analyst\Portfolio Projects\nigeria-aid-funding-gap\powerbi\fact_flows_2026.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"donor", type text}, {"recipient", type text}, {"cluster", type text}, {"amount_usd", type number}, {"status", type text}}, "en-US")
+				in
+				    Typed
+

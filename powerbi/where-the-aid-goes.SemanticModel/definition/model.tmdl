@@ -1,0 +1,20 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["dim_lga", "dim_cluster", "fact_need", "fact_cluster_funding", "fact_plan", "fact_flows_2026", "dim_year"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table dim_lga
+ref table dim_cluster
+ref table fact_need
+ref table fact_cluster_funding
+ref table fact_plan
+ref table fact_flows_2026
+ref table dim_year
+

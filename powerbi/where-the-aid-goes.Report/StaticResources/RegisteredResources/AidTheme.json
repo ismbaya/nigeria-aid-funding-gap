@@ -1,0 +1,29 @@
+{
+  "name": "Where the aid goes",
+  "dataColors": [
+    "#0F766E",
+    "#B8862B",
+    "#163247",
+    "#64748B",
+    "#5EADA6",
+    "#D9B56B",
+    "#4A6580",
+    "#94A3B8"
+  ],
+  "foreground": "#163247",
+  "foregroundNeutralSecondary": "#64748B",
+  "background": "#FFFFFF",
+  "tableAccent": "#0F766E",
+  "textClasses": {
+    "title": {
+      "color": "#163247",
+      "fontFace": "Segoe UI Semibold"
+    },
+    "label": {
+      "color": "#64748B"
+    },
+    "callout": {
+      "color": "#163247"
+    }
+  }
+}

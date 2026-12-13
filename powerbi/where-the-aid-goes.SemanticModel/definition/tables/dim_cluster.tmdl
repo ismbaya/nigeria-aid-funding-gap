@@ -1,0 +1,25 @@
+table dim_cluster
+	lineageTag: 6b968e9f-d22c-4160-940a-dc8818ec24d3
+
+	column cluster_code
+		dataType: string
+		lineageTag: d818e7de-a158-4652-970a-ffdfb05aa70e
+		summarizeBy: none
+		sourceColumn: cluster_code
+
+	column cluster
+		dataType: string
+		lineageTag: c07ea44f-024d-42bb-ba8f-e96a5e374e3e
+		summarizeBy: none
+		sourceColumn: cluster
+
+	partition dim_cluster = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\PortfolioData\Documents\Data Analyst\Portfolio Projects\nigeria-aid-funding-gap\powerbi\dim_cluster.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"cluster_code", type text}, {"cluster", type text}}, "en-US")
+				in
+				    Typed
+

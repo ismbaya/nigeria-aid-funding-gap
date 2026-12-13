@@ -1,0 +1,24 @@
+relationship ce785e17-1dbc-4ee1-be5e-1c64813709fe
+	fromColumn: fact_need.lga_pcode
+	toColumn: dim_lga.lga_pcode
+
+relationship 9cf52b06-7611-4417-9bf9-d63d1c4b1cce
+	fromColumn: fact_need.cluster_code
+	toColumn: dim_cluster.cluster_code
+
+relationship ea274a9f-7771-422c-93f8-38cf8aa73c48
+	fromColumn: fact_cluster_funding.cluster_code
+	toColumn: dim_cluster.cluster_code
+
+relationship 263bf012-40bc-43fb-b462-c87a89c0b0e7
+	fromColumn: fact_need.year
+	toColumn: dim_year.year
+
+relationship a8742d79-99a5-4a01-809f-1069e72bb5aa
+	fromColumn: fact_cluster_funding.year
+	toColumn: dim_year.year
+
+relationship bb5108c1-5815-4df9-9ca2-262b91a57b75
+	fromColumn: fact_plan.year
+	toColumn: dim_year.year
+

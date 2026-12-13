@@ -1,0 +1,62 @@
+table fact_need
+	lineageTag: 37f454d5-87e8-4e8e-8849-6dfc999f3fdc
+
+	measure 'People in Need' = CALCULATE ( SUM ( fact_need[people_in_need] ), dim_cluster[cluster_code] = "ALL" )
+		formatString: #,0
+		lineageTag: 35d3e5f8-8009-4374-9ea0-77b3f5012630
+
+	measure 'People Targeted' = CALCULATE ( SUM ( fact_need[people_targeted] ), dim_cluster[cluster_code] = "ALL" )
+		formatString: #,0
+		lineageTag: be6742dd-4910-4697-87af-14264f99b63e
+
+	measure 'Sector People in Need' = CALCULATE ( SUM ( fact_need[people_in_need] ), dim_cluster[cluster_code] <> "ALL" )
+		formatString: #,0
+		lineageTag: 0a6cf396-924f-4b5b-bbd6-3b5c1514175a
+
+	measure '% of Need Targeted' = DIVIDE ( [People Targeted], [People in Need] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: deaf79d1-c752-492d-8994-d90175330a67
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: d7468d5f-df19-4ae8-a5bf-48c2c6af038f
+		summarizeBy: none
+		sourceColumn: year
+
+	column lga_pcode
+		dataType: string
+		lineageTag: 15ecf192-4e88-4701-80bd-f8021611223d
+		summarizeBy: none
+		sourceColumn: lga_pcode
+
+	column cluster_code
+		dataType: string
+		lineageTag: 940ffd32-7961-4df0-907a-b2ab91894128
+		summarizeBy: none
+		sourceColumn: cluster_code
+
+	column people_in_need
+		dataType: double
+		formatString: #,0
+		lineageTag: f04ded73-a0cd-4360-994e-3c4210c4e727
+		summarizeBy: sum
+		sourceColumn: people_in_need
+
+	column people_targeted
+		dataType: double
+		formatString: #,0
+		lineageTag: 992b90fc-2db0-4c9c-8e0b-c560b32fd865
+		summarizeBy: sum
+		sourceColumn: people_targeted
+
+	partition fact_need = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\PortfolioData\Documents\Data Analyst\Portfolio Projects\nigeria-aid-funding-gap\powerbi\fact_need.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"year", Int64.Type}, {"lga_pcode", type text}, {"cluster_code", type text}, {"people_in_need", type number}, {"people_targeted", type number}}, "en-US")
+				in
+				    Typed
+
