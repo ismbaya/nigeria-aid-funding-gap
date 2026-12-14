@@ -17,7 +17,7 @@ table dim_cluster
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\PortfolioData\Documents\Data Analyst\Portfolio Projects\nigeria-aid-funding-gap\powerbi\dim_cluster.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_cluster.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"cluster_code", type text}, {"cluster", type text}}, "en-US")
 				in

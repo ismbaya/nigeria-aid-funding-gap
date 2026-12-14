@@ -42,7 +42,7 @@ The report is in [`powerbi/where-the-aid-goes.pbix`](powerbi/where-the-aid-goes.
 
 ![Donors 2026](powerbi/screens/page4-donors-2026.png)
 
-To refresh, open the .pbix, go to Transform data > Data source settings, and point each CSV source at this repo's powerbi folder.
+To refresh, open the .pbix, go to Transform data > Edit parameters, and set DataFolder to the powerbi folder wherever you cloned this repo, ending with a backslash. It ships set to `C:\PortfolioData\nigeria-aid-funding-gap\powerbi\`.
 
 ## Run it
 

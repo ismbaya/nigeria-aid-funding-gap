@@ -1,0 +1,5 @@
+expression DataFolder = "C:\PortfolioData\nigeria-aid-funding-gap\powerbi\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 81e55c24-2b21-4006-9418-e46d61f09505
+
+	annotation PBI_ResultType = Text
+

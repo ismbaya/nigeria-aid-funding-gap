@@ -54,7 +54,7 @@ table fact_flows_2026
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\PortfolioData\Documents\Data Analyst\Portfolio Projects\nigeria-aid-funding-gap\powerbi\fact_flows_2026.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_flows_2026.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				    Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"donor", type text}, {"recipient", type text}, {"cluster", type text}, {"amount_usd", type number}, {"status", type text}}, "en-US")
 				in
